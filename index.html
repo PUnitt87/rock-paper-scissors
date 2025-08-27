@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+//COMPUTER CHOICE
+/* Function to generate computer choice: generate a random number between 0-3 which correlates to
+rock paper or scissors */
+
+function getComputerChoice() {
+    let randomNum = Math.floor(Math.random() * 3);
+    if (randomNum < 1) {
+        return "Rock";
+    } else if (randomNum < 2) {
+        return "Paper";
+    } else {
+        return "Scissors";
+    }
+}
+
+//HUMAN CHOICE
+//Function to receive human choice: input to choose rock paper or scissors
+
+function getHumanChoice() {
+    // Corrected the typo in the prompt message
+    let humanChoice = prompt("Rock, Paper or Scissors?");
+    return humanChoice;
+}
+
+// Score variables are declared in the global scope so both functions can access them
+let computerScore = 0;
+let humanScore = 0;
+
+// The playRound function is defined before the loop that calls it
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice === computerChoice) {
+        console.log(`It's a tie! Both chose ${humanChoice}.`);
+    } else if (
+        (humanChoice === "Rock" && computerChoice === "Scissors") ||
+        (humanChoice === "Paper" && computerChoice === "Rock") ||
+        (humanChoice === "Scissors" && computerChoice === "Paper")
+    ) {
+        humanScore++;
+        console.log(`You win this round! ${humanChoice} beats ${computerChoice}.`);
+    } else {
+        computerScore++;
+        console.log(`You lose this round! ${computerChoice} beats ${humanChoice}.`);
+    }
+}
+
+//playGame function
+function playGame() {
+    // Scores are reset to 0 at the start of the game
+    humanScore = 0;
+    computerScore = 0;
+
+    for (let i = 0; i < 5; i++) {
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+
+        // Call playRound inside the loop
+        playRound(humanSelection, computerSelection);
+        console.log(`Round ${i + 1} score: Human - ${humanScore}, Computer - ${computerScore}`);
+    }
+
+    // After the loop finishes, determine the winner
+    if (humanScore > computerScore) {
+        console.log(" Congratulations, you won the game!");
+    } else if (computerScore > humanScore) {
+        console.log(" The computer won the game!");
+    } else {
+        console.log(" The game is a tie!");
+    }
+}
+
+// Only call playGame once, and outside of the function definition
+playGame();
+</script>
+</body>
+</html>
